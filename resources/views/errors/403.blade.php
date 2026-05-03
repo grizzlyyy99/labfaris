@@ -16,7 +16,7 @@
     <div class="relative z-10 text-center px-4">
         <!-- Gambar Meme dari Ris -->
         <div class="mb-6 transform hover:scale-105 transition-transform duration-300">
-            <img src="{{ asset('images/bg.jpg') }}" 
+            <img src="{{ asset('images/bg.png') }}" 
      alt="LAU SAPE MPRUY?" 
      class="mx-auto w-80 md:w-96 rounded-xl shadow-2xl shadow-yellow-500/20">
         </div>
