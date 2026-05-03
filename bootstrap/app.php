@@ -11,10 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-    $middleware->alias([
-        'checkRole' => \App\Http\Middleware\RoleManager::class,
-    ]);
-})
+        $middleware->alias([
+            // Ganti 'checkRole' jadi 'role' biar sama kayak di routes/web.php
+            'role' => \App\Http\Middleware\RoleManager::class,
+        ]);
+    })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();
