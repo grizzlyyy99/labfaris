@@ -20,16 +20,31 @@ Route::get('/gas-import', function () {
     try {
         $path = base_path('db_labinventaris.sql');
         if (!File::exists($path)) {
-            return "File SQL nggak ketemu di: " . $path;
+            return "File SQL nggak ketemu di folder project: " . $path;
         }
-        
-        // Eksekusi SQL
+
+        // 1. Matikan pengecekan relasi biar bisa hapus tabel dengan aman
+        Schema::disableForeignKeyConstraints();
+
+        // 2. Ambil semua nama tabel yang ada di database Railway saat ini
+        $tables = DB::select('SHOW TABLES');
+        $dbName = config('database.connections.mysql.database');
+        $keyName = "Tables_in_" . $dbName;
+
+        // 3. Hapus semua tabel satu per satu
+        foreach ($tables as $table) {
+            Schema::drop($table->$keyName);
+        }
+
+        // 4. Nyalakan lagi pengecekan relasi
+        Schema::enableForeignKeyConstraints();
+
+        // 5. Eksekusi file SQL dari localhost lo
         DB::unprepared(File::get($path));
-        
-        return "MANTAP RIS! Data berhasil pindah semua!";
+
+        return "ALHAMDULILLAH! Database dibersihkan dan data berhasil pindah semua, Ris!";
     } catch (\Exception $e) {
-        // Ini bakal nampilin apa yang bikin dia nabrak
-        return "ERRORNYA DI SINI RIS: <br><br>" . $e->getMessage();
+        return "ADUHH ERROR LAGI: <br><br>" . $e->getMessage();
     }
 });
 // Rute Utama: Langsung arahkan ke Dashboard
