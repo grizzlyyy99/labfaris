@@ -8,13 +8,25 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\RoomController;     
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes - Sistem Manajemen Aset Laboratorium
 |--------------------------------------------------------------------------
 */
-
+Route::get('/gas-import', function () {
+    $path = base_path('db_labinventaris.sql');
+    if (!File::exists($path)) {
+        return "File SQL nggak ketemu di: " . $path;
+    }
+    
+    // Eksekusi semua isi SQL sekaligus
+    DB::unprepared(File::get($path));
+    
+    return "MANTAP RIS! Data berhasil pindah semua!";
+});
 // Rute Utama: Langsung arahkan ke Dashboard
 // Middleware 'auth' nanti yang otomatis nendang ke Login kalau belum masuk
 Route::get('/', function () {
