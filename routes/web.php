@@ -17,15 +17,20 @@ use Illuminate\Support\Facades\File;
 |--------------------------------------------------------------------------
 */
 Route::get('/gas-import', function () {
-    $path = base_path('db_labinventaris.sql');
-    if (!File::exists($path)) {
-        return "File SQL nggak ketemu di: " . $path;
+    try {
+        $path = base_path('db_labinventaris.sql');
+        if (!File::exists($path)) {
+            return "File SQL nggak ketemu di: " . $path;
+        }
+        
+        // Eksekusi SQL
+        DB::unprepared(File::get($path));
+        
+        return "MANTAP RIS! Data berhasil pindah semua!";
+    } catch (\Exception $e) {
+        // Ini bakal nampilin apa yang bikin dia nabrak
+        return "ERRORNYA DI SINI RIS: <br><br>" . $e->getMessage();
     }
-    
-    // Eksekusi semua isi SQL sekaligus
-    DB::unprepared(File::get($path));
-    
-    return "MANTAP RIS! Data berhasil pindah semua!";
 });
 // Rute Utama: Langsung arahkan ke Dashboard
 // Middleware 'auth' nanti yang otomatis nendang ke Login kalau belum masuk
