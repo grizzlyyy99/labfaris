@@ -15,19 +15,20 @@ class RoleManager
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next, $role): Response 
-    {
-        // 1. Cek dulu apakah user sudah login atau belum
-        if (!Auth::check()) {
-            return redirect()->route('login');
-        }
-
-        // 2. Cek apakah role user yang sedang login sesuai dengan role yang diminta rute
-        if (Auth::user()->role == $role) {
-            return $next($request);
-        }
-
-        // 3. Kalau role tidak cocok (user nakal), lempar balik ke dashboard
-        return redirect('dashboard')->with('error', 'Lo nggak punya akses ke sini, Bre!');
+    public function handle(Request $request, Closure $next, ...$roles): Response
+{
+    // 1. Cek dulu apakah user sudah login atau belum
+    if (!Auth::check()) {
+        return redirect()->route('login');
     }
+
+    // 2. Cek apakah role user yang login ada di dalam daftar $roles (bisa banyak role)
+    if (in_array(Auth::user()->role, $roles)) {
+        return $next($request);
+    }
+
+    // 3. Kalau role tidak cocok, JANGAN di-redirect, tapi di-ABORT
+    // Ini kuncinya biar file 403.blade.php (Meme lo) kebuka
+    abort(403);
+}
 }
