@@ -23,13 +23,13 @@
 
         <h1 class="bungee text-4xl md:text-6xl text-yellow-500 mb-2">404</h1>
         <p class="text-xl md:text-2xl font-bold mb-8 italic">
-            "Link-nya gak ada, mending balik ke jalan yang benar!"
+            "eits gabisa akses kalau bukan admin!"
         </p>
 
         <div class="pt-4">
             <a href="{{ url('/') }}" 
                class="inline-block bg-yellow-500 text-black px-10 py-4 font-black uppercase tracking-widest hover:bg-white transition-all transform hover:-translate-y-1 active:scale-95 rounded-full shadow-lg">
-                KABURR!
+                kembali
             </a>
         </div>
     </div>
